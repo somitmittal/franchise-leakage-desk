@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Franchise Leakage Desk — royalty leakage report</title>
+<style>
+:root{
+  --ink:#0c1f1a; --ink2:#14342b; --paper:#f7f4ec; --card:#fffdf7; --line:#e4ddcb;
+  --emerald:#0e7a5f; --emerald2:#0a5c47; --amber:#e8a13a; --red:#c0392b; --redbg:#fdecea;
+  --muted:#6b7a72; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--paper);color:var(--ink);line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+header{background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 70%,#1a4a3a 100%);color:#fff;padding:28px 0 34px;margin-bottom:-18px}
+header .wrap{padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;font-size:15px;text-transform:uppercase}
+.logo .mark{width:34px;height:34px;border-radius:9px;background:var(--amber);color:var(--ink);display:grid;place-items:center;font-size:19px;font-weight:900;flex:none}
+h1{font-size:clamp(26px,5.2vw,42px);line-height:1.12;margin:18px 0 8px;font-weight:850;max-width:20ch}
+h1 em{color:var(--amber);font-style:normal}
+.sub{color:#cfe3da;font-size:16px;max-width:56ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 10px 30px rgba(12,31,26,.08)}
+.setup{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+@media(max-width:820px){.setup{grid-template-columns:1fr}}
+@media(max-width:560px){.grid2.stack{grid-template-columns:1fr}}
+.drop{border:2px dashed #c9bfa4;border-radius:14px;padding:22px 16px;text-align:center;background:#fbf8f0;cursor:pointer;min-height:44px}
+.drop:hover,.drop.over{border-color:var(--emerald);background:#eef7f2}
+.drop strong{display:block;font-size:17px;margin-bottom:4px}
+.drop span{color:var(--muted);font-size:14px}
+.fileok{margin-top:10px;font-size:14px;color:var(--emerald2);font-weight:650;word-break:break-all}
+label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+input,textarea,select{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+input:focus,textarea:focus{outline:3px solid rgba(14,122,95,.35);border-color:var(--emerald)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 22px;border:0;border-radius:12px;font-size:16px;font-weight:750;cursor:pointer;text-decoration:none}
+.btn-primary{background:var(--emerald);color:#fff;width:100%}
+.btn-primary:hover{background:var(--emerald2)}
+.btn-amber{background:var(--amber);color:var(--ink);width:100%}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink);min-height:48px}
+.btn:active{transform:translateY(1px)}
+.or{text-align:center;color:var(--muted);font-size:13px;margin:12px 0;font-weight:700;letter-spacing:.08em}
+.hint{font-size:13.5px;color:var(--muted);margin-top:10px}
+.hint code{background:#efe9d8;padding:1px 5px;border-radius:5px;font-size:12.5px}
+.error{display:none;background:var(--redbg);border:1px solid #f0c4bf;color:#7c2115;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:15px}
+.warn{background:#fff6e0;border:1px solid #ecd9a8;color:#6d5310;border-radius:12px;padding:12px 16px;margin:16px 0 0;font-size:14.5px}
+#report{display:none;margin-top:26px}
+.sampletag{display:inline-block;background:var(--amber);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.07em;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+.headline{background:linear-gradient(135deg,var(--ink),var(--ink2));color:#fff;border-radius:var(--radius);padding:26px 22px;margin-top:12px}
+.headline .k{color:#bcd8cc;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.headline .big{font-size:clamp(40px,9vw,68px);font-weight:900;line-height:1.05;color:#ffb84d;margin:6px 0}
+.headline .line{font-size:16.5px;color:#e6f0ea;max-width:62ch}
+.headline .line b{color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media(max-width:820px){.cards{grid-template-columns:1fr 1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat .v{font-size:clamp(20px,4.5vw,27px);font-weight:850}
+.stat .l{font-size:13px;color:var(--muted);font-weight:650;margin-top:2px}
+.stat.bad .v{color:var(--red)} .stat.good .v{color:var(--emerald2)}
+h2{font-size:21px;margin:28px 0 4px;font-weight:850}
+.h2sub{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.outlet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.outlet.flag{border-left:6px solid var(--red)}
+.outlet.clean{opacity:.82}
+.orow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.oname{font-size:18px;font-weight:800}
+.oleak{font-size:22px;font-weight:900;color:var(--red);white-space:nowrap}
+.oleak.zero{color:var(--emerald2);font-size:16px;padding-top:4px}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.flagtag{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:#f3ead2;color:#6d5310}
+.flagtag.red{background:var(--redbg);color:#8c2417}
+.flagtag.green{background:#e2f2ea;color:var(--emerald2)}
+.bars{margin:12px 0 4px;display:grid;gap:7px}
+.bar-row{display:grid;grid-template-columns:118px 1fr auto;gap:10px;align-items:center;font-size:13.5px}
+@media(max-width:480px){.bar-row{grid-template-columns:92px 1fr auto;font-size:12.5px}}
+.bar-track{background:#eee7d4;border-radius:999px;height:14px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:var(--emerald)}
+.bar-fill.signal{background:var(--amber)}
+.bar-val{font-weight:750;white-space:nowrap}
+.evidence{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;background:#fbf8f0;border:1px solid var(--line);border-radius:12px;padding:12px}
+@media(max-width:700px){.evidence{grid-template-columns:1fr 1fr}}
+.evidence .l{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.evidence .v{font-size:16.5px;font-weight:800}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.actions .btn{flex:1 1 200px}
+.draft{display:none;margin-top:14px;background:#e9f6ee;border:1px solid #bfe3d0;border-radius:12px;padding:16px;white-space:pre-wrap;font-size:15.5px}
+.draft .dhead{font-weight:800;margin-bottom:8px;white-space:normal}
+.note{font-size:13.5px;color:var(--muted);margin-top:18px;max-width:70ch}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.toolbar .btn{flex:1 1 180px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px}
+@media print{header,.setup,.toolbar,.actions,footer{display:none!important}#report{display:block!important}.draft{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><span class="mark">₹</span> Franchise Leakage Desk</div>
+  <h1>Your outlets report sales. <em>Who checks the royalty?</em></h1>
+  <p class="sub">Upload outlet-wise reported sales and royalty paid. We compare against POS/UPI or supply records, rank every outlet by rupees leaking, and draft the chase message for you. Two minutes, no enterprise software.</p>
+</div></header>
+
+<div class="wrap">
+  <section class="panel setup" aria-label="Run your leakage report">
+    <div>
+      <label for="file">1 · Outlet data (CSV)</label>
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="Upload CSV file">
+        <strong>Tap to upload your CSV</strong>
+        <span>or drag &amp; drop it here</span>
+      </div>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+      <div class="fileok" id="fileok"></div>
+      <p class="hint">Columns: <code>outlet</code>, <code>reported_sales</code>, <code>royalty_paid</code> — plus optional <code>signal_sales</code> (the POS/UPI total your outlet cannot edit), or <code>supply_units</code> + <code>unit_price</code> if you supply premix/stock centrally, <code>report_date</code>, and <code>phone</code> for one-tap WhatsApp. <a href="/sample_data.csv" download>Download the sample CSV</a> to see the format.</p>
+      <div class="or">— OR —</div>
+      <button class="btn btn-amber" id="sampleBtn" type="button">▶&nbsp; Load sample data — 14-outlet chain</button>
+      <p class="hint">Fictional chain, clearly labelled. See exactly what your report will look like.</p>
+    </div>
+    <div>
+      <label>2 · Your royalty terms</label>
+      <div class="field"><label for="brand">Brand name</label><input id="brand" value="" placeholder="e.g. Chai Junction" autocomplete="off"></div>
+      <div class="grid2">
+        <div class="field"><label for="rate">Royalty % of sales</label><input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="5"></div>
+        <div class="field"><label for="ming">Minimum guarantee ₹/month</label><input id="ming" type="number" inputmode="numeric" min="0" step="100" value="0"></div>
+      </div>
+      <div class="grid2 stack">
+        <div class="field"><label for="period">Period</label><input id="period" value="" placeholder="e.g. December 2026"></div>
+        <div class="field"><label for="due">Report due date</label><input id="due" type="date"></div>
+      </div>
+      <div class="grid2 stack">
+        <div class="field"><label for="signalGst">POS/UPI total includes GST?</label>
+          <select id="signalGst"><option value="0">No — already net of GST</option><option value="5">Yes — includes 5% GST</option><option value="12">Yes — includes 12% GST</option><option value="18">Yes — includes 18% GST</option></select></div>
+        <div class="field"><label for="upi">Your UPI ID (for chase message, optional)</label><input id="upi" value="" placeholder="e.g. yourbrand@okhdfc" autocomplete="off"></div>
+      </div>
+      <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);font-weight:600;min-height:44px">
+        <input type="checkbox" id="paidGst" style="width:22px;height:22px;min-height:22px;flex:none"> Royalty paid figures include 18% GST
+      </label>
+      <p class="hint">Minimum guarantee = the least royalty an outlet pays even in a slow month. Leave 0 if your agreements don't have one. Different rate per outlet? Add a <code>royalty_rate_pct</code> column in the CSV.</p>
+      <button class="btn btn-primary" id="runBtn" type="button">3 · Find my leakage →</button>
+      <div class="error" id="error" role="alert"></div>
+    </div>
+  </section>
+
+  <section id="report" aria-live="polite"></section>
+
+  <footer>Franchise Leakage Desk · Your data stays on this machine — nothing is uploaded anywhere.<br>
+  Leakage figures are estimates from the evidence shown, not proof of wrongdoing. Always let the outlet match its records first.</footer>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let csvText = "", csvName = "", isSample = false, lastResult = null;
+
+function inr(n){
+  n = Math.round(Number(n)||0);
+  const s = String(Math.abs(n));
+  let out = s;
+  if(s.length > 3){
+    let head = s.slice(0,-3), tail = s.slice(-3), parts = [];
+    while(head.length > 2){ parts.unshift(head.slice(-2)); head = head.slice(0,-2); }
+    if(head) parts.unshift(head);
+    out = parts.join(",") + "," + tail;
+  }
+  return (n<0?"-":"") + "₹" + out;
+}
+function esc(s){ return String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function showError(msg){ const e=$("error"); e.textContent=msg; e.style.display="block"; e.scrollIntoView({behavior:"smooth",block:"center"}); }
+function clearError(){ $("error").style.display="none"; }
+
+const drop = $("drop"), fileInput = $("file");
+drop.addEventListener("click", () => fileInput.click());
+drop.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fileInput.click(); }});
+["dragover","dragenter"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if(f) readFile(f); });
+fileInput.addEventListener("change", () => { if(fileInput.files[0]) readFile(fileInput.files[0]); });
+
+function readFile(f){
+  const reader = new FileReader();
+  reader.onload = () => {
+    csvText = String(reader.result||""); csvName = f.name; isSample = false;
+    $("fileok").textContent = "✓ " + f.name + " ready — now tap “Find my leakage”.";
+    clearError();
+  };
+  reader.onerror = () => showError("Could not read that file. Try a plain .csv export.");
+  reader.readAsText(f);
+}
+
+$("sampleBtn").addEventListener("click", async () => {
+  clearError();
+  try{
+    const r = await fetch("/api/sample"); const d = await r.json();
+    csvText = d.csv; csvName = "sample_data.csv"; isSample = true;
+    $("brand").value = d.terms.brand; $("rate").value = d.terms.rate_pct;
+    $("ming").value = d.terms.min_guarantee; $("period").value = d.terms.period; $("due").value = d.terms.due_date;
+    $("fileok").textContent = "✓ Sample data loaded (fictional 14-outlet chain). Running your report…";
+    await runAnalysis();
+  }catch(e){ showError("Sample data could not load. Is the app server running?"); }
+});
+
+$("runBtn").addEventListener("click", runAnalysis);
+try{
+  const saved = JSON.parse(localStorage.getItem("fld-terms")||"{}");
+  ["brand","rate","ming","period","signalGst","upi"].forEach(id => { if(saved[id]) $(id).value = saved[id]; });
+  if(saved.paidGst) $("paidGst").checked = true;
+}catch(e){}
+function saveTerms(){ try{ const t={}; ["brand","rate","ming","period","signalGst","upi"].forEach(id=>t[id]=$(id).value); t.paidGst=$("paidGst").checked; localStorage.setItem("fld-terms", JSON.stringify(t)); }catch(e){} }
+if(new URLSearchParams(location.search).get("sample") === "1") $("sampleBtn").click();
+
+async function runAnalysis(){
+  clearError();
+  if(!csvText){ showError("First upload your CSV — or tap “Load sample data” to see a report instantly."); return; }
+  const rate = parseFloat($("rate").value);
+  if(!(rate > 0 && rate <= 100)){ showError("Enter your royalty rate — a % of sales between 0 and 100, e.g. 5."); return; }
+  saveTerms();
+  const btn = $("runBtn"); btn.disabled = true; btn.textContent = "Checking every outlet…";
+  try{
+    const r = await fetch("/api/analyze", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({csv: csvText, sample: isSample, brand: $("brand").value.trim()||"Your brand",
+        period: $("period").value.trim()||"this month", rate_pct: rate,
+        min_guarantee: parseFloat($("ming").value)||0, due_date: $("due").value,
+        signal_gst_pct: parseFloat($("signalGst").value)||0, paid_includes_gst: $("paidGst").checked,
+        upi_id: $("upi").value.trim()})});
+    const d = await r.json();
+    if(!r.ok){ showError(d.error || "That file could not be analysed."); return; }
+    lastResult = d; renderReport(d);
+    if(isSample) $("fileok").textContent = "✓ Sample report ready below (fictional 14-outlet chain).";
+  }catch(e){ showError("Could not reach the app server. Restart it with: python3 app.py"); }
+  finally{ btn.disabled = false; btn.textContent = "3 · Find my leakage →"; }
+}
+
+function flagClass(kind){
+  if(["under_reported","short_paid","missing"].includes(kind)) return "flagtag red";
+  if(kind==="overpaid") return "flagtag green";
+  return "flagtag";
+}
+
+function renderReport(d){
+  const annual = d.total_leakage * 12;
+  const worst = d.outlets.find(o => o.leakage > 0);
+  let h = "";
+  if(d.sample) h += `<span class="sampletag">Sample data — fictional chain</span>`;
+  h += `<div class="headline">
+    <div class="k">${esc(d.brand)} · ${esc(d.period)} · royalty ${d.rate_pct}%${d.min_guarantee?` · min ${inr(d.min_guarantee)}`:""}</div>
+    <div class="big" id="bigNum">${inr(d.total_leakage)}</div>
+    <div class="line">estimated royalty leakage ${esc(d.period.toLowerCase().startsWith("this")?d.period:"in "+d.period)} across <b>${d.flagged_count} of ${d.outlet_count} outlets</b> — <b>${d.leakage_pct_of_expected}% of expected royalty</b> (${inr(d.total_paid)} paid of ${inr(d.total_expected)} expected)${annual>0?`. If the same gap repeated every month, that's about <b>${inr(annual)} a year</b>`:""}.${worst?` Biggest single gap: <b>${esc(worst.outlet)} (${inr(worst.leakage)})</b>.`:""}<br><span style="color:#bcd8cc;font-size:14px">Estimate from the evidence below, not proof — each outlet gets to match its records first.</span></div>
+  </div>`;
+  h += `<div class="cards">
+    <div class="stat bad"><div class="v">${inr(d.total_shortfall)}</div><div class="l">Short-paid on their own reported sales (arithmetic)</div></div>
+    <div class="stat bad"><div class="v">${inr(d.total_unreported_royalty)}</div><div class="l">Est. royalty on sales the POS/supply record shows but they didn't report</div></div>
+    <div class="stat bad"><div class="v">${inr(d.total_missing_leakage)}</div><div class="l">From ${d.missing_count} outlet${d.missing_count===1?"":"s"} that sent no report at all (estimated)</div></div>
+    <div class="stat good"><div class="v">${inr(d.total_overpaid)}</div><div class="l">Overpaid by outlets — credit due to them</div></div>
+  </div>`;
+  if(d.warnings && d.warnings.length)
+    h += `<div class="warn">⚠ ${d.warnings.map(esc).join("<br>⚠ ")}</div>`;
+  h += `<h2>Outlet exceptions, ranked by rupees</h2>
+        <p class="h2sub">Typical (median) outlet sales ${inr(d.peer_median_sales)}; bars share one scale across outlets. Estimates from evidence shown — let each outlet match its records before you conclude anything.</p>`;
+
+  const globalMax = Math.max(...d.outlets.map(o => Math.max(o.reported_sales, o.signal_sales||0)), 1);
+  d.outlets.forEach((o, i) => {
+    const flagged = o.leakage > 0 || o.missing_report;
+    const maxBar = globalMax;
+    h += `<article class="outlet ${flagged?"flag":"clean"}">
+      <div class="orow"><div class="oname">${i+1}. ${esc(o.outlet)}</div>
+      <div class="oleak ${o.leakage>0?"":"zero"}">${o.leakage>0?inr(o.leakage)+" leaking":(o.missing_report?"⚠ No report received":(o.days_late>0?"✓ No leakage · report late":"✓ Clean"))}</div></div>`;
+    if(o.flags.length) h += `<div class="flags">${o.flags.map(f=>`<span class="${flagClass(f.kind)}">${esc(f.label)}</span>`).join("")}</div>`;
+    h += `<div class="bars">
+      <div class="bar-row"><span>Reported sales</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(2,o.reported_sales/maxBar*100)}%"></div></div><span class="bar-val">${o.missing_report?"— no report —":inr(o.reported_sales)}</span></div>`;
+    if(o.signal_sales !== null)
+      h += `<div class="bar-row"><span>${esc(o.signal_source||"Signal")}</span><div class="bar-track"><div class="bar-fill signal" style="width:${Math.max(2,o.signal_sales/maxBar*100)}%"></div></div><span class="bar-val">${inr(o.signal_sales)}</span></div>`;
+    h += `</div>
+      <div class="evidence">
+        <div><div class="l">Expected royalty</div><div class="v">${inr(o.expected_total)}${o.min_guarantee_binding?' <span style="font-size:12px;color:var(--muted)">(min guarantee)</span>':""}</div></div>
+        <div><div class="l">Royalty paid</div><div class="v">${inr(o.royalty_paid)}</div></div>
+        <div><div class="l">Short-paid</div><div class="v">${inr(o.shortfall)}</div></div>
+        <div><div class="l">${o.missing_report?"Missing-report estimate":"On unreported sales"}</div><div class="v">${inr(o.missing_report?o.leakage:o.unreported_royalty)}</div></div>
+      </div>`;
+    if(o.chase_draft){
+      h += `<div class="actions">
+        <button class="btn btn-primary" type="button" data-draft="${i}">💬 WhatsApp chase draft</button>
+      </div>
+      <div class="draft" id="draft-${i}"><div class="dhead">Edit if you like — you approve, nothing auto-sends:</div>
+        <div class="actions" style="margin:0 0 10px">
+          <button class="btn btn-ghost" type="button" data-lang="hi" data-i="${i}">Hinglish</button>
+          <button class="btn btn-ghost" type="button" data-lang="en" data-i="${i}">English</button>
+        </div>
+        <textarea id="drafttext-${i}" rows="8" style="font-size:16px">${esc(o.chase_draft)}</textarea>
+        <div class="actions">
+          <button class="btn btn-ghost" type="button" data-copy="${i}">📋 Copy message</button>
+          ${o.phone?`<a class="btn btn-primary" target="_blank" rel="noopener" data-wa="${i}" data-phone="${o.phone}" href="#">Open in WhatsApp →</a>`:""}
+        </div>
+      </div>`;
+    }
+    h += `</article>`;
+  });
+
+  h += `<div class="toolbar">
+      <button class="btn btn-ghost" type="button" id="exportCsv">⬇ Export report (CSV)</button>
+      <button class="btn btn-ghost" type="button" id="printBtn">🖨 Print / save PDF</button>
+    </div>
+    <p class="note">How to read this: <b>short-paid</b> is arithmetic on the outlet's own reported sales. <b>Unreported</b> is an estimate where an independent signal (POS/UPI or supply dispatched) exceeds reported sales — evidence to discuss, not proof. Peer outliers and late reports carry no rupee figure until verified.</p>`;
+
+  const rep = $("report"); rep.innerHTML = h; rep.style.display = "block";
+  rep.scrollIntoView({block:"start"});
+
+
+  rep.querySelectorAll("[data-draft]").forEach(b => b.addEventListener("click", () => {
+    const el = $("draft-"+b.dataset.draft);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+    if(el.style.display==="block") el.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }));
+  rep.querySelectorAll("[data-wa]").forEach(a => a.addEventListener("click", () => {
+    let p = a.dataset.phone.replace(/^0+/, "");
+    if(p.length === 10) p = "91" + p;
+    a.href = "https://wa.me/" + p + "?text=" + encodeURIComponent($("drafttext-"+a.dataset.wa).value);
+  }));
+  rep.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    const o = lastResult.outlets[Number(b.dataset.i)];
+    $("drafttext-"+b.dataset.i).value = b.dataset.lang === "en" ? o.chase_draft_en : o.chase_draft;
+  }));
+  rep.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+    const text = $("drafttext-"+b.dataset.copy).value;
+    try{ await navigator.clipboard.writeText(text); b.textContent = "✓ Copied — paste into WhatsApp"; }
+    catch(e){ b.textContent = "Select the text above to copy"; }
+    setTimeout(()=>b.textContent="📋 Copy message", 2600);
+  }));
+  $("exportCsv").addEventListener("click", exportCsv);
+  $("printBtn").addEventListener("click", () => window.print());
+}
+
+function exportCsv(){
+  if(!lastResult) return;
+  const rows = [["outlet","reported_sales","signal_sales","signal_gap","expected_royalty","royalty_paid","shortfall","unreported_royalty","leakage","overpaid","flags"]];
+  lastResult.outlets.forEach(o => rows.push([o.outlet,o.reported_sales,o.signal_sales??"",o.signal_gap,o.expected_total,o.royalty_paid,o.shortfall,o.unreported_royalty,o.leakage,o.overpaid,o.flags.map(f=>f.label).join("; ")]));
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  a.download = "leakage-report.csv"; a.click(); URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
