@@ -62,5 +62,4 @@ signals, headline reconciliation and Indian number formatting.
 ## Status
 
 MVP built for validation with small (5–40 outlet) franchise chains.
-Sample data only so far — no real chain data yet, willingness to pay
-untested. Price hypothesis: ₹4,999/brand/month.
+
